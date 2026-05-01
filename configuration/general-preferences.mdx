@@ -1,0 +1,35 @@
+---
+title: "General preferences in LocationSimulator"
+description: "Configure teleportation confirmation, speed variance, standing-still behavior, map type, and arrow key style in LocationSimulator General preferences."
+---
+
+Open LocationSimulator's General preferences by choosing **LocationSimulator → Preferences** (or pressing **⌘,**) and selecting the **General** tab. The options here control how movement and teleportation behave throughout the app.
+
+## Preferences
+
+| Preference | Default | Description |
+|---|---|---|
+| **Confirm teleportation** | Off | Shows a confirmation dialog before applying a teleport. Useful when you want to avoid accidental jumps. |
+| **Vary movement speed** | Off | Applies a random multiplier to the simulated speed on each update tick, making movement feel more natural. |
+| **Move when standing still** | Off | Allows the app to continue generating location updates even when the movement state is set to standing still. |
+| **Movement control behaviour** | Natural | Controls how arrow keys map to movement direction. See details below. |
+| **Map type** | Standard | Sets the visual style of the map. Does not affect the spoofed location. |
+
+### Movement control behaviour
+
+<AccordionGroup>
+  <Accordion title="Natural">
+    Arrow keys move the simulated position in the direction the arrow points. Press the left arrow to move left, the right arrow to move right, and so on. This matches the intuitive expectation for most users.
+  </Accordion>
+  <Accordion title="Traditional">
+    Left and right arrows rotate the heading clockwise and counterclockwise. Up and down arrows move forward and backward along the current heading. This matches the control style of classic vehicle simulation software.
+  </Accordion>
+</AccordionGroup>
+
+### Map type
+
+Choose between **Standard** (Explore), **Satellite**, and **Hybrid** views using the map type control. This setting only changes how the map is rendered on screen; it has no effect on the GPS coordinates sent to your device.
+
+<Note>
+  When **Vary movement speed** is enabled, the app multiplies the current speed by a random factor in the range **0.8×–1.2×** on each update. This adds realistic variance without changing the speed you set on the speed slider.
+</Note>

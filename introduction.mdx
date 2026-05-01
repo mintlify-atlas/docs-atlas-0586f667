@@ -1,0 +1,66 @@
+---
+title: "LocationSimulator: GPS spoofing for iOS developers"
+description: "LocationSimulator is a free, open-source macOS app that spoofs location on iOS, iPadOS, and iPhone Simulator devices—no jailbreak required."
+---
+
+LocationSimulator is a macOS application (10.15+) that lets you set any GPS location on your connected iOS or iPadOS device—or on the built-in iPhone Simulator—without jailbreaking. It is aimed squarely at developers who need to test location-aware apps without physically traveling.
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install LocationSimulator via Homebrew or download the latest release binary.
+  </Card>
+  <Card title="Quick start" icon="rocket" href="/quickstart">
+    Connect your device and spoof your first location in under two minutes.
+  </Card>
+  <Card title="Movement controls" icon="location-arrow" href="/usage/movement-controls">
+    Walk, cycle, or drive at custom speeds—keyboard and mouse supported.
+  </Card>
+  <Card title="AppleScript automation" icon="code" href="/automation/applescript-overview">
+    Automate location spoofing from scripts and other macOS apps.
+  </Card>
+</CardGroup>
+
+## Key features
+
+<CardGroup cols={2}>
+  <Card title="No jailbreak required" icon="shield-check">
+    LocationSimulator works with any unmodified iOS or iPadOS device over USB or Wi-Fi.
+  </Card>
+  <Card title="iPhone Simulator support" icon="mobile">
+    Spoof location directly in Xcode's built-in iPhone Simulator—no physical device needed.
+  </Card>
+  <Card title="Automatic DeveloperDiskImage download" icon="cloud-arrow-down">
+    The app automatically fetches the correct DeveloperDiskImage for your iOS version.
+  </Card>
+  <Card title="Realistic movement simulation" icon="person-walking">
+    Choose walk, cycle, or drive mode and vary speed to simulate natural motion.
+  </Card>
+  <Card title="GPX route import" icon="map">
+    Import GPX files to replay recorded real-world routes on your device.
+  </Card>
+  <Card title="AppleScript support" icon="scroll">
+    Automate and script location changes from the command line or other macOS apps.
+  </Card>
+</CardGroup>
+
+## Supported devices
+
+| Platform | Support level |
+|---|---|
+| iPhone / iPad (iOS 15–16) | Full support |
+| iPhone / iPad (iOS 17+) | Limited — see [iOS 17 status](https://github.com/Schlaubischlump/LocationSimulator/issues/171) |
+| iPhone Simulator | Full support |
+| Apple Watch (watchOS) | Partial support |
+| Apple TV (tvOS) | Partial support |
+
+<Note>
+  If you use iOS 16 or later you must enable **Developer Mode** on the device before LocationSimulator can connect. Go to **Settings → Privacy & Security → Developer Mode** and toggle it on.
+</Note>
+
+## How it works
+
+LocationSimulator uses [libimobiledevice](https://github.com/libimobiledevice/libimobiledevice) to mount a DeveloperDiskImage on your device, which allows the host Mac to override the device's GPS coordinates. No app is installed on the device and no jailbreak is required. The iPhone Simulator path uses Xcode's built-in simulator APIs instead.
+
+## License
+
+LocationSimulator is released under the [GNU General Public License v3.0](https://github.com/Schlaubischlump/LocationSimulator/blob/master/LICENSE). It is free and open-source software.

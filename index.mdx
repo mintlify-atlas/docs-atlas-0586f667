@@ -1,133 +1,58 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
-icon: 'star'
+title: "LocationSimulator docs"
+description: "Documentation for LocationSimulator — the free macOS app for spoofing GPS location on iOS, iPadOS, and iPhone Simulator devices without a jailbreak."
 ---
 
-## Setting up
+Welcome to the LocationSimulator documentation. LocationSimulator is a free, open-source macOS app that lets you set any GPS location on a connected iOS or iPadOS device—or in the iPhone Simulator—without a jailbreak.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Introduction" icon="house" href="/introduction">
+    Learn what LocationSimulator does, how it works, and which devices are supported.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Installation" icon="download" href="/installation">
+    Install via Homebrew or grab the latest release from GitHub.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Quick start" icon="rocket" href="/quickstart">
+    Connect your device and spoof your first location in under two minutes.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Movement controls" icon="location-arrow" href="/usage/movement-controls">
+    Walk, cycle, or drive at custom speeds using keyboard or mouse.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## Get started
 
-Everything you need to create world-class documentation.
+<Steps>
+  <Step title="Install LocationSimulator">
+    Download the latest release from [GitHub](https://github.com/Schlaubischlump/LocationSimulator/releases) or install via Homebrew:
+    ```bash
+    brew install locationsimulator
+    ```
+  </Step>
+  <Step title="Connect your device">
+    Plug your iPhone or iPad into your Mac via USB. If you want to use Wi-Fi, enable device syncing over Wi-Fi in Finder first.
+  </Step>
+  <Step title="Select your device">
+    Launch LocationSimulator. Your device will appear in the left sidebar. Click it to select it.
+  </Step>
+  <Step title="Set a location">
+    Long-press anywhere on the map to teleport your device to that point. A blue pin marks your chosen location.
+  </Step>
+</Steps>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+## Explore the docs
 
-## Make your content agent ready
-
-Make your docs work for humans and AI agents alike.
-
-<Columns cols={2}>
-  <Card
-    title="Prompt component"
-    icon="robot"
-    href="/agent-ready/prompt"
-  >
-    Embed shareable AI prompts readers can copy or open in Cursor.
+<CardGroup cols={2}>
+  <Card title="Spoofing a location" icon="map-pin" href="/usage/spoofing-location">
+    Teleport, navigate, and reset location on physical and simulated devices.
   </Card>
-  <Card
-    title="Visibility"
-    icon="eye"
-    href="/agent-ready/visibility"
-  >
-    Show different content to humans and agents reading your docs.
+  <Card title="Navigation & GPX routes" icon="route" href="/usage/navigation-gpx">
+    Follow calculated routes or import GPX files for realistic path simulation.
   </Card>
-  <Card
-    title="Contextual menu"
-    icon="bolt"
-    href="/agent-ready/contextual"
-  >
-    Give readers one-click access to Claude, ChatGPT, Cursor, and more.
+  <Card title="Preferences" icon="gear" href="/configuration/general-preferences">
+    Configure movement speed, map type, network devices, and DeveloperDiskImages.
   </Card>
-  <Card
-    title="AI coding tools"
-    icon="wand-magic-sparkles"
-    href="/ai-tools/claude-code"
-  >
-    Set up Claude Code, Cursor, or Windsurf with Mintlify's skill.
+  <Card title="AppleScript automation" icon="scroll" href="/automation/applescript-overview">
+    Script location changes from the terminal or other macOS applications.
   </Card>
-</Columns>
-
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+</CardGroup>

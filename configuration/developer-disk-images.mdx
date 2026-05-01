@@ -1,0 +1,83 @@
+---
+title: "Managing DeveloperDiskImage files"
+description: "Download, add, refresh, and delete DeveloperDiskImage files for iPhone OS, watchOS, and tvOS in LocationSimulator's DeveloperDisk preferences tab."
+---
+
+A DeveloperDiskImage is a disk image Apple provides for each iOS, watchOS, and tvOS version. LocationSimulator mounts this image on your device before it can override the GPS location. Without the correct image for your device's OS version, spoofing will not work.
+
+Open the DeveloperDisk preferences by choosing **LocationSimulator → Preferences** (or pressing **⌘,**) and selecting the **DeveloperDisk** tab.
+
+## Supported platforms
+
+- iPhone OS
+- Watch OS
+- Apple TVOS
+
+## Automatic download
+
+<Note>
+  When you connect a device, LocationSimulator automatically looks up the correct DeveloperDiskImage for its OS version and downloads it from the [LocationSimulator GitHub repository](https://github.com/Schlaubischlump/LocationSimulator). In most cases you do not need to manage these files manually.
+</Note>
+
+## Managing images manually
+
+The DeveloperDisk tab shows all images you have downloaded. Use the segment control at the top to switch between platforms. The table lists every OS version that has a stored image.
+
+The toolbar below the table has three buttons:
+
+| Button | Action |
+|---|---|
+| **Add** (+) | Add a DeveloperDiskImage from your local disk for a specific OS version. |
+| **Remove** (−) | Delete the image files for the selected OS version. |
+| **Refresh** | Re-download the image for the selected OS version from GitHub. |
+
+### Adding an image
+
+<Steps>
+  <Step title="Click Add (+)">
+    Click the **+** button in the toolbar. A menu appears with two options.
+  </Step>
+  <Step title="Choose the image type">
+    - **Add DeveloperDiskImage** — select a standard `.dmg` file and its matching `.dmg.signature` file. Use this for most iOS versions up to iOS 16.
+    - **Add Personalized DeveloperDiskImage** — select a `.dmg` file, a `trustcache` file, and a `BuildManifest.plist`. Use this for newer iOS releases that require a personalized image.
+  </Step>
+  <Step title="Select your files">
+    In the dialog that opens, select the required files for the OS version you want to add. Click **OK** to save them.
+  </Step>
+</Steps>
+
+<Warning>
+  iOS 17 support is currently uncertain. The standard DeveloperDiskImage format changed significantly in iOS 17, and mounting behavior may vary. Check the [iOS 17 status issue](https://github.com/Schlaubischlump/LocationSimulator/issues/171) on GitHub for the latest information before adding images for iOS 17 or later.
+</Warning>
+
+### Removing an image
+
+Select an OS version in the table, then click the **−** button. The `.dmg` and signature (or trustcache and BuildManifest) files for that version are deleted from disk.
+
+### Refreshing an image
+
+Select an OS version in the table, then click **Refresh**. LocationSimulator backs up the existing files, attempts to download a fresh copy from GitHub, and restores the backup if the download fails or is canceled.
+
+## Custom support directory
+
+By default, LocationSimulator stores DeveloperDiskImage files inside its sandboxed container:
+
+```text
+~/Library/Containers/com.schlaubi.LocationSimulator/Data/Library/Application Support/LocationSimulator/
+```
+
+To use a different folder, enable **Use custom support path** and click the folder picker button to choose a directory. LocationSimulator saves a security-scoped bookmark so it can access the folder after a restart without losing permission.
+
+Images inside a custom or default support directory must follow this folder structure:
+
+```text
+{Platform}/{Major}.{Minor}/
+```
+
+For example:
+
+```text
+iPhone OS/16.4/
+Watch OS/9.4/
+Apple TVOS/16.4/
+```

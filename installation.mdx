@@ -1,0 +1,83 @@
+---
+title: "Install LocationSimulator on macOS"
+description: "Install LocationSimulator via Homebrew, direct GitHub download, or build from source. Covers system requirements and DeveloperDiskImage setup."
+---
+
+LocationSimulator runs on macOS 10.15 (Catalina) and later. You can install it in two ways: through Homebrew for easy updates, or by downloading a pre-built release binary directly from GitHub. Developers who want to contribute or modify the app can also build it from source.
+
+## System requirements
+
+- macOS 10.15 or later
+- An iOS or iPadOS device connected via USB, **or** Xcode with at least one iPhone Simulator configured
+
+## Install LocationSimulator
+
+<CodeGroup>
+
+```bash Homebrew
+brew install locationsimulator
+```
+
+</CodeGroup>
+
+**Or download directly from GitHub Releases:**
+
+<Steps>
+  <Step title="Open the releases page">
+    Go to the [LocationSimulator releases page](https://github.com/Schlaubischlump/LocationSimulator/releases) on GitHub.
+  </Step>
+  <Step title="Download the latest release">
+    Download the `.zip` or `.dmg` asset from the latest release.
+  </Step>
+  <Step title="Move to Applications">
+    Open the downloaded file and drag **LocationSimulator.app** into your `/Applications` folder.
+  </Step>
+</Steps>
+
+<Note>
+  LocationSimulator automatically downloads the correct `DeveloperDiskImage.dmg` and `DeveloperDiskImage.dmg.signature` files for your iOS version when you first connect a device. If the automatic download fails, you can install Xcode and copy the files manually to:
+
+  ```
+  ~/Library/Containers/com.schlaubi.LocationSimulator/Data/Library/Application Support/LocationSimulator/{Platform}/{Major}.{Minor}/
+  ```
+
+  Replace `{Platform}` with `iPhone OS` (iPhone and iPad), `Watch OS` (Apple Watch), or `Tv OS` (Apple TV). Replace `{Major}` and `{Minor}` with your iOS version numbers — for example, `14` and `3` for iOS 14.3.
+
+  You can also manage these files from the **DeveloperDisk** tab in **LocationSimulator → Preferences**.
+</Note>
+
+<Warning>
+  iOS 17 support is not guaranteed. The underlying protocol changed in iOS 17 and it is unclear whether full support can be maintained. See [this issue](https://github.com/Schlaubischlump/LocationSimulator/issues/171) for current status. Beta versions of iOS are not supported.
+</Warning>
+
+## Build from source
+
+Use this path if you want to contribute to LocationSimulator or need a custom build.
+
+### Requirements
+
+- macOS 11.x+ SDK
+- Swift 5.0+
+- swift-tools-version 5.2+
+- [jekyll](https://jekyllrb.com) installed and symlinked to `/usr/local/bin/jekyll`
+
+### Build steps
+
+<Steps>
+  <Step title="Clone the repository">
+    Clone the repository with all submodules:
+
+    ```bash
+    git clone --recurse-submodules https://github.com/Schlaubischlump/LocationSimulator
+    ```
+  </Step>
+  <Step title="Open in Xcode">
+    Open `LocationSimulator.xcodeproj` in Xcode.
+  </Step>
+  <Step title="Resolve dependencies">
+    Let Xcode resolve all Swift package dependencies. This may take a minute on first run.
+  </Step>
+  <Step title="Run the app">
+    Click **Run** (or press `⌘R`) to build and launch LocationSimulator.
+  </Step>
+</Steps>

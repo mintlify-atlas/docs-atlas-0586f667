@@ -1,0 +1,73 @@
+---
+title: "Movement controls and speed settings"
+description: Control direction and speed while simulating movement in LocationSimulator using the on-screen HUD, arrow keys, and menu bar items.
+---
+
+Once a location is spoofed, LocationSimulator can move the device continuously or step by step. You can control the direction, speed, and movement mode using the on-screen HUD in the lower-left corner of the map or with keyboard shortcuts and menu bar items.
+
+## Move types
+
+Three transport modes determine the movement speed and the route type used for navigation:
+
+| Mode | Description |
+|---|---|
+| **Walk** | Pedestrian speed. Navigation uses walking directions. |
+| **Cycle** | Cycling speed. Navigation uses walking directions. |
+| **Drive** | Automobile speed. Navigation uses driving directions. |
+
+Switch between them via **Navigation → Walk / Cycle / Drive** in the menu bar, or click the corresponding icon in the HUD.
+
+## Speed control
+
+Speed is set via **Navigation → Set Speed**. The slider is logarithmic with base 16 and a maximum exponent of 2, giving a range of **1–256 units**. This lets you make fine adjustments at lower speeds while still reaching high values.
+
+## Manual and auto movement
+
+**Manual move** — click the walk button once to step forward one increment in the current heading direction.
+
+**Auto move** — long-press the walk button to start continuous movement in the current heading direction. The button highlights to indicate auto mode is active. Long-press again to stop.
+
+<Note>
+  If a navigation route is active, clicking the walk button pauses or resumes the route rather than switching to manual move.
+</Note>
+
+## Changing heading direction
+
+Drag the **blue triangle** (the direction HUD overlay) to point it in the direction you want to travel. The heading is updated in real time. During navigation, the triangle rotates automatically to follow the route.
+
+## Keyboard shortcuts
+
+<Tabs>
+  <Tab title="Natural mode (default)">
+    In natural mode, arrow keys map to compass directions regardless of which way the map is oriented.
+
+    | Key | Action |
+    |---|---|
+    | `↑` | Move north |
+    | `↓` | Move south |
+    | `←` | Move west |
+    | `→` | Move east |
+    | `Space` | Stop navigation |
+  </Tab>
+  <Tab title="Traditional mode">
+    In traditional mode, arrow keys behave like a joystick — left and right rotate the heading, up and down move forward or backward.
+
+    | Key | Action |
+    |---|---|
+    | `↑` | Move forward (current heading) |
+    | `↓` | Move backward (flip heading 180°) |
+    | `←` | Rotate counterclockwise |
+    | `→` | Rotate clockwise |
+    | `Space` | Stop navigation |
+  </Tab>
+</Tabs>
+
+Switch between modes in **LocationSimulator → Preferences → General → Movement controls**.
+
+## Additional movement options
+
+**Vary movement speed** — when enabled, the actual speed varies randomly between 0.8× and 1.2× the set speed on each step, producing more realistic-looking movement. Enable it in **Preferences → General → Vary movement speed**.
+
+**Move when standing still** — when enabled, auto movement starts immediately even when the device would otherwise show a standing-still state. Enable it in **Preferences → General → Move when standing still**.
+
+**Auto-focus current location** — when enabled, the map re-centers on the spoofed location every time it changes. Toggle this with the focus button in the toolbar.

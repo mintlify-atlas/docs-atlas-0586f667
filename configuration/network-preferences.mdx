@@ -1,0 +1,23 @@
+---
+title: "Network device preferences"
+description: "Configure LocationSimulator to detect and prioritize iOS devices connected over Wi-Fi instead of USB using the Network preferences tab."
+---
+
+LocationSimulator can connect to iOS devices over Wi-Fi in addition to USB. The Network preferences tab controls whether Wi-Fi device detection is active and which connection type takes priority when both are available.
+
+Open these settings by choosing **LocationSimulator → Preferences** (or pressing **⌘,**) and selecting the **Network** tab.
+
+## Preferences
+
+| Preference | Default | Description |
+|---|---|---|
+| **Allow network devices** | On | Enables detection of iOS devices on the local network. Turn this off if you only use USB and want to reduce network traffic. |
+| **Prefer network devices** | Off | When the same device is reachable over both USB and Wi-Fi, use the Wi-Fi connection. Leave this off to prefer the USB connection. |
+
+<Note>
+  Both settings take effect immediately. When you toggle either option, LocationSimulator stops and restarts device detection in the background. You do not need to restart the app.
+</Note>
+
+## Setting up a network connection
+
+Before a device can be detected over Wi-Fi, you need to enable wireless syncing for it in Finder. For step-by-step setup instructions, see [Connecting over Wi-Fi](/usage/network-devices).

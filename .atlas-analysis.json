@@ -1,0 +1,85 @@
+{
+  "projectType": "general",
+  "projectName": "LocationSimulator",
+  "projectDescription": "A macOS app that lets developers spoof GPS location on iOS, iPadOS, and Simulator devices without jailbreaking.",
+  "theme": "almond",
+  "primaryColor": "#3B82F6",
+  "lightColor": "#EFF6FF",
+  "darkColor": "#1E3A5F",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Using LocationSimulator",
+            "pages": [
+              "usage/spoofing-location",
+              "usage/movement-controls",
+              "usage/navigation-gpx",
+              "usage/network-devices"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/general-preferences",
+              "configuration/network-preferences",
+              "configuration/developer-disk-images"
+            ]
+          },
+          {
+            "group": "Automation",
+            "pages": [
+              "automation/applescript-overview",
+              "automation/applescript-reference"
+            ]
+          },
+          {
+            "group": "Contributing & Help",
+            "pages": [
+              "contributing",
+              "troubleshooting",
+              "faq"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Spoof iOS/iPadOS device location without jailbreak",
+    "Spoof iPhone Simulator device location",
+    "Automatic DeveloperDiskImage download for connected iOS versions",
+    "Walk, cycle, and drive movement modes with custom speeds",
+    "Keyboard-driven movement with arrow keys",
+    "Navigate along a calculated route or import GPX files",
+    "Network (Wi-Fi) device support",
+    "Location search with map integration",
+    "AppleScript automation support",
+    "Dark mode support"
+  ],
+  "publicApiSurface": [
+    "AppleScript: set location of device",
+    "AppleScript: navigate device along route",
+    "AppleScript: load GPX file",
+    "AppleScript: distance between coordinates",
+    "AppleScript: calculate route between coordinates",
+    "Preference: confirmTeleportation",
+    "Preference: varyMovementSpeed",
+    "Preference: moveWhenStandingStill",
+    "Preference: detectNetworkDevices",
+    "Preference: preferNetworkDevices",
+    "Preference: customSupportDirectory",
+    "MoveType: walk / cycle / drive",
+    "Platform: iPhone OS / Watch OS / Apple TVOS"
+  ]
+}

@@ -1,81 +1,71 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
-icon: 'rocket'
+title: "Get started with LocationSimulator"
+description: "Step-by-step guide to connecting your iOS device or iPhone Simulator and setting your first spoofed location in LocationSimulator."
 ---
 
-## Get started in three steps
+LocationSimulator can spoof GPS location on a physical iPhone or iPad connected over USB or Wi-Fi, and on any iPhone Simulator running in Xcode. This guide walks you through both paths so you can set your first fake location in just a few steps.
 
-Get your documentation site running locally and make your first customization.
+<Tabs>
+  <Tab title="Physical device">
+    <Steps>
+      <Step title="Enable Developer Mode (iOS 16+)">
+        If your device runs iOS 16 or later, you must enable Developer Mode before LocationSimulator can connect.
 
-### Step 1: Set up your local environment
+        <Note>
+          On first connection attempt, iOS will prompt you to enable Developer Mode. You can also go to **Settings → Privacy & Security → Developer Mode** and toggle it on. The device will restart.
+        </Note>
+      </Step>
+      <Step title="Connect via USB">
+        Plug your iPhone or iPad into your Mac with a USB cable. If this is the first time connecting, unlock the device and tap **Trust** when the "Trust This Computer?" prompt appears.
+      </Step>
+      <Step title="Launch LocationSimulator">
+        Open LocationSimulator. Your device should appear in the left sidebar within a few seconds. Click its name to select it.
+      </Step>
+      <Step title="Wait for pairing to complete">
+        LocationSimulator will automatically mount the required DeveloperDiskImage on your device. A spinner indicates progress. If the image isn't found locally, the app will attempt to download it automatically.
+      </Step>
+      <Step title="Set a location">
+        Once connected, **long-press** anywhere on the map. A dialog appears asking whether to **Teleport** (instant) or **Navigate** (route-based movement). Choose **Teleport** to jump to that location immediately.
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+        The blue pin on the map marks your device's new GPS position.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="iPhone Simulator">
+    <Steps>
+      <Step title="Start a Simulator in Xcode">
+        Open Xcode and launch any iPhone Simulator via **Xcode → Open Developer Tool → Simulator**, or by running a project on a simulated device.
+      </Step>
+      <Step title="Launch LocationSimulator">
+        Open LocationSimulator. Running Simulator instances appear in the left sidebar automatically.
+      </Step>
+      <Step title="Select the Simulator">
+        Click the Simulator's name in the sidebar to select it. No DeveloperDiskImage is required for simulated devices.
+      </Step>
+      <Step title="Set a location">
+        **Long-press** anywhere on the map. Choose **Teleport** in the dialog to instantly move the Simulator's GPS to that point.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
 
-### Step 2: Deploy your changes
+## Reset the location
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+To restore the device's real GPS position, click the **Reset** button in the lower toolbar, or use the menu item **Navigation → Reset Location**. The location also resets automatically when you quit LocationSimulator.
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
-
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 3: Go live
-
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
-
-## Next steps
-
-Now that you have your docs running, explore these key features:
+## What's next
 
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Movement controls" icon="location-arrow" href="/usage/movement-controls">
+    Walk, cycle, or drive across the map at custom speeds using keyboard or mouse.
+  </Card>
+  <Card title="Navigation & GPX routes" icon="route" href="/usage/navigation-gpx">
+    Follow a calculated route or import a GPX file to simulate a real-world path.
+  </Card>
+  <Card title="General preferences" icon="gear" href="/configuration/general-preferences">
+    Adjust teleportation confirmation, speed variance, and arrow key behaviour.
+  </Card>
+  <Card title="Network devices" icon="wifi" href="/usage/network-devices">
+    Connect your device over Wi-Fi instead of USB.
+  </Card>
 </CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>

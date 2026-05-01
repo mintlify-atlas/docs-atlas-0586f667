@@ -1,0 +1,137 @@
+---
+title: "Automate LocationSimulator with AppleScript"
+description: "Use AppleScript to control GPS spoofing in LocationSimulator—set locations, navigate routes, load GPX files, and query connected devices from scripts."
+---
+
+LocationSimulator exposes a complete AppleScript API that lets you control GPS spoofing from Terminal, Automator workflows, Script Editor, or any app that can send Apple Events. You can set a device's spoofed position, calculate and follow routes, load GPX files, query connected devices, and toggle map UI state—all without touching the mouse.
+
+## Running scripts
+
+There are two common ways to execute AppleScript against LocationSimulator.
+
+**Script Editor** — Open `/Applications/Script Editor.app`, paste your script, and click Run. This is the easiest way to experiment with the API interactively.
+
+**`osascript` in Terminal** — Run a saved script file or an inline one-liner:
+
+```bash
+# Run a saved script file
+osascript my_script.scpt
+
+# Run an inline script
+osascript -e 'tell application "LocationSimulator" to change location device 1 latitude 37.3349 longitude -122.0090'
+```
+
+<Note>
+LocationSimulator must be running before any Apple Events are sent to it. You can launch it without a window by passing the `--no-ui` flag: `open -a LocationSimulator --args --no-ui`.
+</Note>
+
+## Quick example — set a device's location
+
+The simplest operation is teleporting a device to a specific coordinate. Coordinates are expressed as two separate `latitude` and `longitude` real parameters on the `change location` command.
+
+```applescript
+tell application "LocationSimulator"
+    -- Get the first connected device
+    set myDevice to device 1
+
+    -- Teleport to Apple Park, Cupertino
+    change location myDevice latitude 37.3349 longitude -122.0090
+end tell
+```
+
+## Listing connected devices
+
+The `devices` property of the application object returns all currently connected physical iOS/iPadOS devices and running Simulator instances.
+
+```applescript
+tell application "LocationSimulator"
+    set deviceList to devices
+    repeat with d in deviceList
+        log (name of d) & " (" & (id of d) & ")"
+        log "  iOS " & (productVersion of d)
+        log "  Simulator: " & (simulator of d)
+    end repeat
+end tell
+```
+
+Each device object exposes `id` (UDID), `name`, `productVersion`, `productName`, and `simulator` (boolean).
+
+## Teleport vs navigate
+
+LocationSimulator distinguishes between two ways to move a device to a new coordinate.
+
+**Teleport** — jumps the device directly to the target coordinate in a single step. Use `change location` on a device object:
+
+```applescript
+tell application "LocationSimulator"
+    change location device 1 latitude 48.8566 longitude 2.3522
+end tell
+```
+
+**Navigate** — smoothly moves the device along a map route, simulating realistic travel. Use `calculate route` to get a path and `follow` to walk it on the map view:
+
+```applescript
+tell application "LocationSimulator"
+    set fromCoord to {37.3349, -122.0090}
+    set toCoord to {37.3318, -122.0312}
+
+    -- Calculate a walking route between two coordinates
+    set myRoute to calculate route from fromCoord to toCoord transport type walk
+
+    -- Follow the route on the active map view
+    set myMap to map view of window 1
+    follow myMap route myRoute
+end tell
+```
+
+The `transport type` parameter accepts `walk`, `cycle`, or `drive`.
+
+## Loading and navigating a GPX file
+
+GPX files contain tracks, routes, and waypoints that LocationSimulator can follow directly.
+
+```applescript
+tell application "LocationSimulator"
+    -- Load the GPX file (returns an ASGPXFile object)
+    set myAlias to POSIX file "/Users/me/routes/city_walk.gpx" as alias
+    set gpxFile to load gpx file myAlias
+
+    -- Extract the first track's first segment's points as coordinate lists
+    set myPoints to {}
+    set firstSegment to segment 1 of track 1 of gpxFile
+    repeat with pt in (points of firstSegment)
+        set end of myPoints to (coordinate of pt)
+    end repeat
+
+    -- Follow the collected coordinates
+    set myMap to map view of window 1
+    follow myMap route myPoints
+
+    -- Release the GPX object when done
+    close gpxFile
+end tell
+```
+
+For waypoints and standalone routes, use `waypoints of gpxFile` and `routes of gpxFile` respectively.
+
+## Key concepts
+
+**Device object** — Represents one connected iOS/iPadOS device or Simulator. Obtained from the `devices` list. Commands like `change location`, `reset location`, and `pair` act directly on a device object.
+
+**Coordinates as lists** — Functions that accept or return coordinates use a two-element AppleScript list in `{latitude, longitude}` order. For example, Apple Park is `{37.3349, -122.0090}`. The `change location` command on a device is the exception—it takes named `latitude` and `longitude` parameters instead.
+
+**Transport types** — The `calculate route` command uses an optional `transport type` parameter. The three valid values and their four-character codes are:
+
+| Name    | Code   | Routing behaviour               |
+| ------- | ------ | ------------------------------- |
+| `walk`  | `Lswa` | Pedestrian / walking paths      |
+| `cycle` | `Lscy` | Treated as walking by MapKit    |
+| `drive` | `Lsdr` | Automobile road routing         |
+
+**Map view** — The `map view` property of a `window` gives access to `follow`, `request location change`, `reset location`, and properties like `heading`, `current location`, `move automatically`, and `follows route`.
+
+**Storage** — The Storage Suite provides a shared in-memory key-value store (`open storage`, `store`, `read`, `remove`, `close`) that persists between script runs as long as LocationSimulator stays open. This is useful for passing state between multiple scripts.
+
+## Next step
+
+See the [AppleScript command reference](/automation/applescript-reference) for the complete list of commands, properties, parameters, and return types.

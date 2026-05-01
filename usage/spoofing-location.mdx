@@ -1,0 +1,57 @@
+---
+title: "Spoof your device's GPS location"
+description: "Learn how to teleport, navigate to a destination, reset location, and use recent locations in LocationSimulator on physical and simulated iOS devices."
+---
+
+LocationSimulator overrides the GPS coordinates reported by your iOS or iPadOS device, making apps believe you are somewhere else. The spoofed location stays active until you click the reset button or quit the app — at which point the device reverts to its real GPS position.
+
+## Start spoofing
+
+<Steps>
+  <Step title="Select your device">
+    Connect your iOS device via USB or Wi-Fi, then click its name in the sidebar to select it. LocationSimulator will pair with the device and mount the developer disk image if needed.
+  </Step>
+  <Step title="Long-press a location on the map">
+    Hold the mouse button down on any point on the map. A dialog will appear asking how to proceed.
+  </Step>
+  <Step title="Choose teleport or navigate">
+    - **Teleport** — instantly moves the spoofed location to the selected point.
+    - **Navigate** — calculates a route from your current spoofed location to the destination and begins moving along it. This option is only available once a location is already set.
+  </Step>
+</Steps>
+
+<Note>
+  If no location is currently set, only **Teleport** is shown in the dialog. You must teleport first before navigation becomes available.
+</Note>
+
+## Set coordinates manually
+
+To jump to an exact coordinate without clicking the map, use **Navigation → Go to Location** in the menu bar. A dialog will appear where you can enter a latitude and longitude, then choose to teleport or navigate.
+
+## Use recent locations
+
+LocationSimulator keeps a list of previously visited coordinates. Open **Navigation → Recent Locations** and click any entry to jump back to that spot. The same teleport-or-navigate dialog will appear.
+
+## Set location to the Mac's current location
+
+Choose **Navigation → Use Mac Location** to set the spoofed position to wherever your Mac currently thinks it is, based on its own location services.
+
+## Reset location
+
+Click the **reset button** in the lower-left controls on the map, or choose **Navigation → Reset Location** from the menu bar. The device immediately reverts to its real GPS location and the movement controls are hidden.
+
+<Note>
+  The location also resets automatically when you quit LocationSimulator or disconnect the device.
+</Note>
+
+## Device status states
+
+The application tracks the following states for the selected device:
+
+| State | Meaning |
+|---|---|
+| `disconnected` | No device is selected or the device has been unplugged. |
+| `connected` | Device is paired but no location is being spoofed. |
+| `manual` | A spoofed location is set; movement is controlled manually. |
+| `auto` | The device is moving automatically in the current heading direction. |
+| `navigation` | The device is following a calculated or GPX route. |

@@ -1,0 +1,622 @@
+---
+title: "AppleScript command reference"
+description: "Complete reference for all LocationSimulator AppleScript commands and objects: devices, coordinates, GPX files, route calculation, and storage management."
+---
+
+This page documents every command, property, and object class exposed by LocationSimulator's AppleScript dictionary. Commands are grouped by suite. All coordinates use the `{latitude, longitude}` list format unless otherwise noted.
+
+---
+
+## Application properties
+
+These read-only properties are available on the top-level `application` object.
+
+### `devices`
+
+Returns all connected iOS/iPadOS devices and running Simulator instances.
+
+**Type:** list of `device`
+
+```applescript
+tell application "LocationSimulator"
+    set allDevices to devices
+    -- allDevices is a list of device objects
+end tell
+```
+
+---
+
+### `gpxFiles`
+
+Returns all GPX files that are currently loaded (opened via `load gpx`).
+
+**Type:** list of `gpx file`
+
+```applescript
+tell application "LocationSimulator"
+    set openFiles to gpxFiles
+end tell
+```
+
+---
+
+### `storages`
+
+Returns all in-memory storage containers that are currently open.
+
+**Type:** list of `storage`
+
+```applescript
+tell application "LocationSimulator"
+    set openStorages to storages
+end tell
+```
+
+---
+
+## Device Suite
+
+### `change location`
+
+Teleports a device to a specific GPS coordinate immediately.
+
+<ParamField path="direct-parameter" type="device" required>
+  The device to move.
+</ParamField>
+
+<ParamField path="latitude" type="real" required>
+  Latitude in decimal degrees (e.g. `37.3349`).
+</ParamField>
+
+<ParamField path="longitude" type="real" required>
+  Longitude in decimal degrees (e.g. `-122.0090`).
+</ParamField>
+
+**Returns:** `boolean` — `true` if the location was set successfully.
+
+```applescript
+tell application "LocationSimulator"
+    set result to change location device 1 latitude 37.3349 longitude -122.0090
+end tell
+```
+
+---
+
+### `reset location`
+
+Clears the simulated location from a device, restoring real GPS.
+
+<ParamField path="direct-parameter" type="device" required>
+  The device whose simulated location should be cleared.
+</ParamField>
+
+**Returns:** `boolean` — `true` if the location was reset successfully.
+
+```applescript
+tell application "LocationSimulator"
+    reset location device 1
+end tell
+```
+
+---
+
+### `pair`
+
+Pairs a device so that LocationSimulator can interact with it. Requires a valid DeveloperDiskImage to already be available for the device's iOS version.
+
+<ParamField path="direct-parameter" type="device" required>
+  The device to pair.
+</ParamField>
+
+**Returns:** nothing
+
+```applescript
+tell application "LocationSimulator"
+    pair device 1
+end tell
+```
+
+---
+
+## Device object
+
+A `device` object represents one connected physical device or running Simulator.
+
+| Property         | Type      | Access | Description                                    |
+| ---------------- | --------- | ------ | ---------------------------------------------- |
+| `id`             | `text`    | r      | Unique device identifier (UDID).               |
+| `name`           | `text`    | r      | Human-readable device name.                    |
+| `productVersion` | `text`    | r      | iOS/iPadOS version string (e.g. `"17.4"`).     |
+| `productName`    | `text`    | r      | Product model name (e.g. `"iPhone 15 Pro"`).   |
+| `simulator`      | `boolean` | r      | `true` if the device is a Simulator instance.  |
+
+```applescript
+tell application "LocationSimulator"
+    set d to device 1
+    log name of d        -- "David's iPhone"
+    log productVersion of d  -- "17.4"
+    log simulator of d   -- false
+end tell
+```
+
+---
+
+## Coordinate Suite
+
+### `distance`
+
+Calculates the geodesic distance between two coordinates in meters.
+
+<ParamField path="from" type="list of real" required>
+  Start coordinate as `{latitude, longitude}`.
+</ParamField>
+
+<ParamField path="to" type="list of real" required>
+  End coordinate as `{latitude, longitude}`.
+</ParamField>
+
+**Returns:** `real` — Distance in meters.
+
+```applescript
+tell application "LocationSimulator"
+    set d to distance from {37.3349, -122.0090} to {37.3318, -122.0312}
+    -- d is approximately 2100.0 (meters)
+end tell
+```
+
+---
+
+### `is valid`
+
+Checks whether a coordinate falls within a valid latitude/longitude range.
+
+<ParamField path="coordinate" type="list of real" required>
+  Coordinate to validate as `{latitude, longitude}`.
+</ParamField>
+
+**Returns:** `boolean` — `true` if the coordinate is valid.
+
+```applescript
+tell application "LocationSimulator"
+    set valid to is valid coordinate {37.3349, -122.0090}  -- true
+    set bad to is valid coordinate {999.0, 0.0}             -- false
+end tell
+```
+
+---
+
+### `calculate route`
+
+Calculates a navigation route between two coordinates using Apple Maps directions. The call is synchronous and times out after approximately 5 seconds.
+
+<ParamField path="from" type="list of real" required>
+  Source coordinate as `{latitude, longitude}`.
+</ParamField>
+
+<ParamField path="to" type="list of real" required>
+  Destination coordinate as `{latitude, longitude}`.
+</ParamField>
+
+<ParamField path="transport type" type="transport type" default="walk">
+  Optional routing mode. One of `walk`, `cycle`, or `drive`. Defaults to `walk`.
+</ParamField>
+
+**Returns:** list of `{latitude, longitude}` lists — The ordered waypoints of the calculated route.
+
+```applescript
+tell application "LocationSimulator"
+    set myRoute to calculate route ¬
+        from {37.3349, -122.0090} ¬
+        to {37.3318, -122.0312} ¬
+        transport type walk
+
+    -- myRoute is a list like {{37.3349, -122.009}, {37.334, -122.01}, ...}
+    log (count of myRoute) & " waypoints"
+end tell
+```
+
+<Note>
+`cycle` uses pedestrian routing under the hood (MapKit limitation). It produces the same path as `walk` but allows scripts to distinguish the intended mode.
+</Note>
+
+---
+
+## Transport types
+
+The `transport type` enumeration is used by `calculate route` and by the `transport type` property on `window`.
+
+| Name    | Four-char code | Routing mode used by MapKit |
+| ------- | -------------- | --------------------------- |
+| `walk`  | `Lswa`         | Walking / pedestrian        |
+| `cycle` | `Lscy`         | Walking / pedestrian        |
+| `drive` | `Lsdr`         | Automobile                  |
+
+---
+
+## GPX Suite
+
+### `load gpx`
+
+Parses a GPX file and returns an object you can inspect or navigate. The file is retained in memory until you call `close` on it.
+
+<ParamField path="file" type="file" required>
+  An alias or `file` specifier pointing to the `.gpx` file on disk.
+</ParamField>
+
+**Returns:** `gpx file`
+
+```applescript
+tell application "LocationSimulator"
+    set myAlias to POSIX file "/Users/me/routes/run.gpx" as alias
+    set gpxFile to load gpx file myAlias
+end tell
+```
+
+---
+
+### `close` (gpx file)
+
+Releases a loaded GPX file from memory. After closing, the object can no longer be accessed.
+
+<ParamField path="direct-parameter" type="gpx file" required>
+  The GPX file to close.
+</ParamField>
+
+```applescript
+tell application "LocationSimulator"
+    close gpxFile
+end tell
+```
+
+---
+
+## GPX file object
+
+A `gpx file` object represents a parsed GPX document.
+
+| Property    | Type             | Access | Description                                 |
+| ----------- | ---------------- | ------ | ------------------------------------------- |
+| `path`      | `file`           | r      | The file URL of the source `.gpx` file.     |
+| `waypoints` | list of waypoint | r      | Standalone waypoints defined in the file.   |
+| `tracks`    | list of track    | r      | Tracks, each containing segments.           |
+| `routes`    | list of route    | r      | Named routes with ordered route points.     |
+
+```applescript
+tell application "LocationSimulator"
+    set myAlias to POSIX file "/Users/me/routes/run.gpx" as alias
+    set gpxFile to load gpx file myAlias
+
+    log (count of waypoints of gpxFile) & " waypoints"
+    log (count of tracks of gpxFile) & " tracks"
+    log (count of routes of gpxFile) & " routes"
+
+    close gpxFile
+end tell
+```
+
+### Nested GPX objects
+
+**`waypoint`** — A named standalone point. Properties: `latitude` (real), `longitude` (real), `name` (text), `coordinate` (list of real).
+
+**`track`** — A named collection of segments. Properties: `name` (text), `segments` (list of segment).
+
+**`segment`** — A contiguous sub-path within a track. Properties: `name` (text), `points` (list of track point).
+
+**`track point`** — A single point within a segment. Properties: `latitude` (real), `longitude` (real), `name` (text), `coordinate` (list of real).
+
+**`route`** — A named planned path. Properties: `name` (text), `points` (list of route point).
+
+**`route point`** — A single point within a route. Properties: `latitude` (real), `longitude` (real), `name` (text), `coordinate` (list of real).
+
+```applescript
+tell application "LocationSimulator"
+    set myAlias to POSIX file "/Users/me/routes/run.gpx" as alias
+    set gpxFile to load gpx file myAlias
+
+    -- Collect all track points from the first track into a coordinate list
+    set coordList to {}
+    repeat with seg in segments of track 1 of gpxFile
+        repeat with pt in points of seg
+            set end of coordList to coordinate of pt
+        end repeat
+    end repeat
+
+    -- Navigate the route
+    set myMap to map view of window 1
+    follow myMap route coordList
+
+    close gpxFile
+end tell
+```
+
+---
+
+## Map Suite
+
+These commands and properties operate on the `mapview` object, accessed via `map view of window 1`.
+
+### `follow`
+
+Starts navigating a list of coordinates without showing a confirmation dialog, teleporting to the first point and then moving through all subsequent points.
+
+<ParamField path="direct-parameter" type="mapview" required>
+  The map view to navigate.
+</ParamField>
+
+<ParamField path="route" type="list of any" required>
+  An ordered list of `{latitude, longitude}` coordinate lists.
+</ParamField>
+
+```applescript
+tell application "LocationSimulator"
+    set myRoute to calculate route from {37.3349, -122.0090} to {37.3318, -122.0312}
+    follow (map view of window 1) route myRoute
+end tell
+```
+
+---
+
+### `request location change`
+
+Displays the standard teleport/navigate alert to the user before changing the location. Useful when you want to give the user control over how the move happens.
+
+<ParamField path="direct-parameter" type="mapview" required>
+  The map view to target.
+</ParamField>
+
+<ParamField path="to" type="list of real" required>
+  Target coordinate as `{latitude, longitude}`.
+</ParamField>
+
+```applescript
+tell application "LocationSimulator"
+    request location change (map view of window 1) to {37.3349, -122.0090}
+    -- LocationSimulator presents the teleport/navigate dialog to the user
+end tell
+```
+
+---
+
+### `reset location` (mapview)
+
+Clears the simulated location for the device shown in the map view.
+
+<ParamField path="direct-parameter" type="mapview" required>
+  The map view to reset.
+</ParamField>
+
+```applescript
+tell application "LocationSimulator"
+    reset location (map view of window 1)
+end tell
+```
+
+---
+
+### `move in direction of heading`
+
+Steps the simulated location forward once in the current heading direction.
+
+<ParamField path="direct-parameter" type="mapview" required>
+  The map view to move.
+</ParamField>
+
+```applescript
+tell application "LocationSimulator"
+    set myMap to map view of window 1
+    set heading of myMap to 90  -- face East
+    move in direction of heading myMap
+end tell
+```
+
+---
+
+## Map view object
+
+| Property                    | Type             | Access | Description                                                       |
+| --------------------------- | ---------------- | ------ | ----------------------------------------------------------------- |
+| `id`                        | `integer`        | r      | Unique identifier for the map view.                               |
+| `heading`                   | `real`           | rw     | Current heading in degrees (0 = North, 90 = East).                |
+| `current location`          | `list of real`   | rw     | Spoofed location as `{latitude, longitude}`. Set to move directly.|
+| `follows route`             | `boolean`        | r      | `true` while a navigation is in progress.                         |
+| `shows user alert`          | `boolean`        | r      | `true` when a teleport/navigate alert is visible.                 |
+| `move automatically`        | `boolean`        | rw     | When `true`, the device moves continuously in the heading direction.|
+| `navigate back automatically` | `boolean`      | rw     | When `true`, the device reverses course at the end of a route.    |
+| `focus automatically`       | `boolean`        | rw     | When `true`, the map follows the current location as it moves.    |
+
+---
+
+## Window properties
+
+The `window` object provides device selection and speed controls in addition to the `map view`.
+
+| Property              | Type             | Access | Description                                                  |
+| --------------------- | ---------------- | ------ | ------------------------------------------------------------ |
+| `map view`            | `mapview`        | r      | The active map view (available when a device is selected).   |
+| `selected device`     | `device`         | rw     | The currently selected device.                               |
+| `speed`               | `real`           | rw     | Movement speed in km/h.                                      |
+| `transport type`      | `transport type` | rw     | Active transport type (`walk`, `cycle`, or `drive`).         |
+| `map type`            | `map type`       | rw     | Visual map style: `explore`, `satellite`, or `hybrid`.       |
+| `sidebar is collapsed`| `boolean`        | rw     | `true` when the device sidebar is hidden.                    |
+
+```applescript
+tell application "LocationSimulator"
+    set speed of window 1 to 30          -- 30 km/h
+    set transport type of window 1 to drive
+end tell
+```
+
+---
+
+## Storage Suite
+
+In-memory key-value storage that persists across script runs as long as LocationSimulator is open. Useful for sharing state between scripts.
+
+### `open storage`
+
+Opens an existing storage container by name, or creates a new one if it does not exist.
+
+<ParamField path="name" type="text" required>
+  Name of the storage container.
+</ParamField>
+
+**Returns:** `storage`
+
+```applescript
+tell application "LocationSimulator"
+    set myStorage to open storage name "myScript"
+end tell
+```
+
+---
+
+### `store`
+
+Writes a key-value pair into a storage container.
+
+<ParamField path="direct-parameter" type="storage" required>
+  The storage container to write to.
+</ParamField>
+
+<ParamField path="key" type="any" required>
+  The key (any AppleScript value).
+</ParamField>
+
+<ParamField path="value" type="any" required>
+  The value to store.
+</ParamField>
+
+**Returns:** `boolean` — `false` if the key is new, `true` if it overwrote an existing value.
+
+```applescript
+tell application "LocationSimulator"
+    set myStorage to open storage name "myScript"
+    store myStorage key "lastLat" value 37.3349
+end tell
+```
+
+---
+
+### `read`
+
+Reads a value from a storage container by key.
+
+<ParamField path="direct-parameter" type="storage" required>
+  The storage container to read from.
+</ParamField>
+
+<ParamField path="key" type="any" required>
+  The key to look up.
+</ParamField>
+
+<ParamField path="default" type="any">
+  Optional fallback value returned when the key is not found.
+</ParamField>
+
+**Returns:** `any` — The stored value, or `default` if the key is absent.
+
+```applescript
+tell application "LocationSimulator"
+    set myStorage to open storage name "myScript"
+    set lastLat to read myStorage key "lastLat" default 0.0
+end tell
+```
+
+---
+
+### `remove`
+
+Deletes a key-value pair from a storage container.
+
+<ParamField path="direct-parameter" type="storage" required>
+  The storage container to modify.
+</ParamField>
+
+<ParamField path="key" type="any" required>
+  The key to remove.
+</ParamField>
+
+**Returns:** `boolean` — `true` if the key existed and was removed, `false` if it was not found.
+
+---
+
+### `close` (storage)
+
+Destroys a storage container, releasing all its data. Affects all scripts sharing the same container name.
+
+<ParamField path="direct-parameter" type="storage" required>
+  The storage to close.
+</ParamField>
+
+```applescript
+tell application "LocationSimulator"
+    set myStorage to open storage name "myScript"
+    close myStorage
+end tell
+```
+
+---
+
+## Math Suite
+
+Trigonometric helpers for scripts that compute headings or interpolate positions manually.
+
+### `sin`
+
+<ParamField path="of" type="real" required>
+  Input value in radians.
+</ParamField>
+
+**Returns:** `real` — sin(x)
+
+### `cos`
+
+<ParamField path="of" type="real" required>
+  Input value in radians.
+</ParamField>
+
+**Returns:** `real` — cos(x)
+
+### `atan2`
+
+<ParamField path="y" type="real" required>
+  Y component.
+</ParamField>
+
+<ParamField path="x" type="real" required>
+  X component.
+</ParamField>
+
+**Returns:** `real` — atan2(y, x) in radians.
+
+```applescript
+tell application "LocationSimulator"
+    set s to sin of 1.5707963  -- ≈ 1.0
+    set c to cos of 0.0        -- 1.0
+    set a to atan2 y 1.0 x 1.0 -- ≈ 0.785 (π/4)
+end tell
+```
+
+---
+
+## Error handling
+
+When a command fails, LocationSimulator sets a script error that surfaces as a standard AppleScript error. Wrap calls in `try` blocks to handle them gracefully.
+
+| Error type                | When it occurs                                                      |
+| ------------------------- | ------------------------------------------------------------------- |
+| `InvalidCoordinate`       | A `{lat, lon}` list has fewer or more than two elements.            |
+| `InvalidCoordinateList`   | A route list contains malformed coordinate entries.                 |
+| `InvalidArgument`         | A required parameter has the wrong type.                            |
+| `Timeout`                 | `calculate route` did not receive a response within ~5 seconds.     |
+| `MissingClassDescription` | Internal error; indicates a problem with the AppleScript dictionary. |
+
+```applescript
+tell application "LocationSimulator"
+    try
+        set myRoute to calculate route from {999.0, 0.0} to {37.33, -122.03}
+    on error errMsg number errNum
+        log "Route failed (" & errNum & "): " & errMsg
+    end try
+end tell
+```

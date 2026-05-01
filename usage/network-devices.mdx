@@ -1,0 +1,45 @@
+---
+title: "Connect iOS devices over Wi-Fi"
+description: "Use LocationSimulator with iOS devices over a local Wi-Fi network instead of USB by enabling network device detection in Preferences."
+---
+
+LocationSimulator supports connecting to iOS devices over Wi-Fi, so you can spoof location without keeping a USB cable attached. The device appears in the sidebar alongside any USB-connected devices once it is detected on the network.
+
+## Prerequisites
+
+Your device must already be configured for Wi-Fi sync in Finder. This is a one-time setup that requires a USB connection.
+
+## Set up Wi-Fi sync in Finder
+
+<Steps>
+  <Step title="Connect the device via USB">
+    Plug your iPhone or iPad into your Mac with a USB cable and unlock the device.
+  </Step>
+  <Step title="Open Finder and select the device">
+    Open a Finder window. Your device will appear in the sidebar under **Locations**. Click it to open the device management panel.
+  </Step>
+  <Step title="Enable Wi-Fi sync">
+    Check **Show this [device] when on Wi-Fi**.
+  </Step>
+  <Step title="Apply the change">
+    Click **Apply**. You can now unplug the USB cable. The device will appear in Finder — and in LocationSimulator — whenever it is on the same Wi-Fi network as your Mac.
+  </Step>
+</Steps>
+
+## Enable network devices in LocationSimulator
+
+Open **LocationSimulator → Preferences → Network** and check **Allow network devices**. This enables LocationSimulator to listen for devices that appear over Wi-Fi.
+
+<Note>
+  Network device detection is enabled by default. You only need to visit Preferences if it has been turned off.
+</Note>
+
+## Prefer network devices
+
+Also in **Preferences → Network**, you can enable **Prefer network devices**. When both a USB and a Wi-Fi connection are available for the same device, LocationSimulator will use the Wi-Fi connection.
+
+This option is disabled by default, meaning USB takes precedence when both connections are present.
+
+<Note>
+  Both your Mac and your iOS device must be on the same Wi-Fi network for the device to appear. Network devices on a different subnet or VLAN will not be detected.
+</Note>

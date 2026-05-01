@@ -1,0 +1,81 @@
+---
+title: "Contribute to LocationSimulator"
+description: "Help improve LocationSimulator by contributing code, translations, bug reports, or donations—guidelines for every contributor skill level."
+---
+
+LocationSimulator is maintained in free time, so every contribution—no matter how small—makes a real difference. Whether you write code, speak another language, or simply want to report a bug, there is a way for you to help.
+
+## Report a bug
+
+Open a new issue on [GitHub](https://github.com/Schlaubischlump/LocationSimulator). To help reproduce and fix the problem as quickly as possible, include:
+
+- Your macOS version
+- Your iOS version and device model
+- A description of what you expected versus what actually happened
+- Any relevant error messages or screenshots
+
+## Contribute code
+
+<Steps>
+  <Step title="Fork the repository">
+    Fork [Schlaubischlump/LocationSimulator](https://github.com/Schlaubischlump/LocationSimulator) on GitHub and clone it with submodules:
+
+    ```shell
+    git clone --recurse-submodules https://github.com/YOUR_USERNAME/LocationSimulator
+    ```
+  </Step>
+  <Step title="Make your changes">
+    Open `LocationSimulator.xcodeproj` in Xcode and implement your fix or feature. Xcode resolves all Swift package dependencies automatically.
+  </Step>
+  <Step title="Run swift-lint">
+    Run `swiftlint` on your changes before opening a pull request. PRs that introduce new lint warnings are harder to review.
+  </Step>
+  <Step title="Open a pull request">
+    Push your branch and open a pull request against the `master` branch. Describe what the change does and why.
+  </Step>
+</Steps>
+
+### Build requirements
+
+| Requirement | Minimum version |
+|---|---|
+| macOS | 10.15 (Catalina) |
+| macOS SDK | 11.x |
+| Swift | 5.0 |
+| swift-tools-version | 5.2 |
+| Xcode | Latest stable release |
+
+### Submodule packages
+
+The project is split across several packages that are pulled in automatically by Swift Package Manager:
+
+| Package | Purpose |
+|---|---|
+| [LocationSpoofer](https://github.com/Schlaubischlump/LocationSpoofer) | Backend spoofing logic for iOS and iPhone Simulator |
+| [XCF](https://github.com/Schlaubischlump/XCF) | Low-level frameworks used by LocationSpoofer |
+| [CLogger](https://github.com/Schlaubischlump/CLogger) | C / Objective-C / Swift logging library |
+| [SuggestionPopup](https://github.com/Schlaubischlump/SuggestionPopup) | AppKit location search popup |
+| [Downloader](https://github.com/Schlaubischlump/Downloader) | File download helper library |
+| [GPXParser](https://github.com/Schlaubischlump/GPXParser) | GPX file parser |
+| [LocationSimulator-Localization](https://github.com/Schlaubischlump/LocationSimulator-Localization) | Localization string files |
+| [LocationSimulator-Help](https://github.com/Schlaubischlump/LocationSimulator-Help) | In-app help book |
+
+## Translate the app
+
+Localization files live in a separate repository: [LocationSimulator-Localization](https://github.com/Schlaubischlump/LocationSimulator-Localization). To contribute a new language or improve an existing translation, comment on [issue #65](https://github.com/Schlaubischlump/LocationSimulator/issues/65) to get started.
+
+Thanks to contributors, LocationSimulator is already available in:
+
+- **Spanish and Chinese** — [@bailaowai](https://github.com/bailaowai) and his son
+- **Italian** — [@Rithari](https://github.com/rithari)
+- **Swedish** — [@devmaximilian](https://github.com/devmaximilian)
+- **Dutch** — [@Black-Dragon-Spirit](https://github.com/Black-Dragon-Spirit)
+- **Czech** — [@Chuck3CZ](https://github.com/Chuck3CZ)
+
+## Donate
+
+Donations help fund continued development and the Apple Developer membership required to notarize the app. You can donate from inside the app via **Help → Donate**, from the [GitHub sponsor button](https://github.com/Schlaubischlump/LocationSimulator), or directly via **PayPal** or **Ethereum**.
+
+## Leave a star
+
+If LocationSimulator has been useful to you, consider leaving a [star on GitHub](https://github.com/Schlaubischlump/LocationSimulator). It helps others discover the project and keeps the maintainer motivated.

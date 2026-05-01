@@ -1,0 +1,54 @@
+---
+title: "Frequently asked questions"
+description: "Answers to common questions about LocationSimulator: device support, jailbreak requirements, location persistence, iOS 17, WatchOS, and network devices."
+---
+
+Common questions about LocationSimulator, answered. If you do not find your answer here, check the [troubleshooting guide](/troubleshooting) or open a [GitHub issue](https://github.com/Schlaubischlump/LocationSimulator).
+
+<AccordionGroup>
+  <Accordion title="Does LocationSimulator require a jailbreak?">
+    No. LocationSimulator uses [libimobiledevice](https://github.com/libimobiledevice/libimobiledevice) to mount a DeveloperDiskImage on your device, which gives the host Mac permission to override GPS coordinates. No jailbreak is needed and no app is installed on the device.
+  </Accordion>
+
+  <Accordion title="Does LocationSimulator work with iOS 17?">
+    Support for iOS 17 is uncertain. Check [GitHub issue #171](https://github.com/Schlaubischlump/LocationSimulator/issues/171) for the latest status. Beta versions of iOS are not supported and will not receive bug-fix priority.
+  </Accordion>
+
+  <Accordion title="Will the spoofed location persist after I quit the app?">
+    No. The device reverts to its real GPS location as soon as LocationSimulator closes. If you need the location to persist, keep the app running.
+  </Accordion>
+
+  <Accordion title="Does it work with Apple Watch or Apple TV?">
+    Partial support. watchOS and tvOS devices can be listed and may accept a spoofed location, but this functionality is not as thoroughly tested as iPhone and iPad support. Use the `Watch OS` or `Apple TVOS` platform in the **DeveloperDisk** preferences tab to manage the corresponding DeveloperDiskImage files.
+  </Accordion>
+
+  <Accordion title="Can I use it over Wi-Fi instead of USB?">
+    Yes. First, set up Wi-Fi sync for your device in Finder (connect via USB, select your device, and enable **Show this device when on Wi-Fi**). Then, in LocationSimulator, open **Preferences → Network** and enable **Allow network devices**. Your device will appear in the sidebar over Wi-Fi when both devices are on the same network.
+  </Accordion>
+
+  <Accordion title="Why is my device not showing up?">
+    The most common causes are:
+
+    - A faulty or incompatible USB cable
+    - The **Trust This Computer?** prompt was not accepted on the device
+    - Developer Mode is not enabled (required on iOS 16 and later)
+
+    See the [troubleshooting guide](/troubleshooting) for step-by-step instructions.
+  </Accordion>
+
+  <Accordion title="What is a DeveloperDiskImage and why does LocationSimulator need it?">
+    A DeveloperDiskImage is a disk image that Apple ships with Xcode. When mounted on a device, it enables developer tooling—including the ability to override the device's GPS location. LocationSimulator attempts to download the correct image for your iOS version automatically from GitHub. If that fails, you can copy the files from your local Xcode installation. See [DeveloperDiskImage not found](/troubleshooting#developerdiskimage-not-found) for details.
+  </Accordion>
+
+  <Accordion title="Can I import a route from a GPX file?">
+    Yes. Use **File → Open GPX File** to import a `.gpx` route. LocationSimulator will replay the recorded waypoints at the speed you select.
+  </Accordion>
+
+  <Accordion title="Is LocationSimulator free?">
+    Yes. LocationSimulator is open-source software released under the [GNU General Public License v3.0](https://github.com/Schlaubischlump/LocationSimulator/blob/master/LICENSE). Donations are welcome and help fund continued development and the Apple Developer membership used to notarize the app. You can donate via **Help → Donate** inside the app, or through the GitHub sponsor button.
+  </Accordion>
+
+  <Accordion title="Which macOS versions are supported?">
+    macOS 10.15 (Catalina) and later. Building the app from source requires the macOS 11 SDK and Xcode.
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,115 @@
+---
+title: "Troubleshoot LocationSimulator connection issues"
+description: "Fix common LocationSimulator errors: device not detected, DeveloperDiskImage failures, pairing errors, Developer Mode, and mount errors on iOS 16+."
+---
+
+Most connection problems fall into a handful of categories. Work through the accordion below that matches the error you are seeing. If none of these resolve your issue, open a [GitHub issue](https://github.com/Schlaubischlump/LocationSimulator) with your macOS version, iOS version, and device model.
+
+<AccordionGroup>
+  <Accordion title="Device not detected">
+    LocationSimulator does not show your device in the sidebar.
+
+    **Steps to fix:**
+
+    1. Try a different USB cable, or the original cable that came with the device.
+    2. Unlock the device and look for a **Trust This Computer?** prompt. Tap **Trust** and enter your passcode.
+    3. If you are using a Wi-Fi (network) device, make sure both your Mac and iPhone are on the same network and that **Allow network devices** is enabled in **Preferences → Network**.
+    4. Disconnect and reconnect the device.
+  </Accordion>
+
+  <Accordion title="Developer Mode not enabled (iOS 16+)">
+    **Error code:** `devMode`
+
+    iOS 16 and later require Developer Mode to be active before LocationSimulator can mount a DeveloperDiskImage.
+
+    **Steps to fix:**
+
+    1. Connect the device. LocationSimulator will prompt you to enable Developer Mode and open the correct Settings screen automatically.
+    2. On the device, go to **Settings → Privacy & Security → Developer Mode** and turn it on.
+    3. The device will ask you to restart. Tap **Restart**, then **Turn On** after it reboots.
+    4. Reconnect the device in LocationSimulator.
+
+    <Note>
+      The Developer Mode toggle only appears after you have connected the device to a Mac at least once.
+    </Note>
+  </Accordion>
+
+  <Accordion title="DeveloperDiskImage not found">
+    **Error code:** `devDiskImageNotFound`
+
+    LocationSimulator needs a `DeveloperDiskImage.dmg` and matching `.signature` file for your exact iOS version. When the app cannot find them it tries to download them automatically from GitHub.
+
+    **If the automatic download fails:**
+
+    1. Install [Xcode](https://apps.apple.com/us/app/xcode/id497799835?mt=12) to obtain the DeveloperDiskImage files for your iOS version.
+    2. Copy both `DeveloperDiskImage.dmg` and `DeveloperDiskImage.dmg.signature` to the support directory:
+
+    ```
+    ~/Library/Containers/com.schlaubi.LocationSimulator/Data/Library/Application Support/LocationSimulator/{Platform}/{Major}.{Minor}/
+    ```
+
+    Where `{Platform}` is `iPhone OS` for iPhone and iPad, `Watch OS` for Apple Watch, or `Apple TVOS` for Apple TV. For example, for iOS 15.4 the path would end in `iPhone OS/15.4/`.
+
+    3. As of v0.1.9, you can also manage these files directly in the **DeveloperDisk** preferences tab.
+
+    <Warning>
+      iOS 17 support is uncertain. Check [GitHub issue #171](https://github.com/Schlaubischlump/LocationSimulator/issues/171) for the latest status before reporting a new bug.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="DeveloperDiskImage mount failed">
+    **Error code:** `devDiskImageMount`
+
+    The DeveloperDiskImage files were found but could not be mounted on the device.
+
+    **Steps to fix:**
+
+    1. Disconnect the device, wait a few seconds, and reconnect it.
+    2. Make sure the `DeveloperDiskImage.dmg` and `DeveloperDiskImage.dmg.signature` files are valid and not corrupted. You can re-download or replace them via the **DeveloperDisk** preferences tab.
+    3. Restart the device and try again.
+  </Accordion>
+
+  <Accordion title="Pairing error">
+    **Error code:** `pair`
+
+    The Mac could not establish a trusted pairing relationship with the device.
+
+    **Steps to fix:**
+
+    1. Unlock the device and look for the **Trust This Computer?** prompt. Tap **Trust**.
+    2. If the prompt does not appear, go to **Settings → General → Transfer or Reset iPhone → Reset → Reset Location & Privacy**. This revokes all existing trust relationships and forces a new pairing prompt on next connection.
+    3. Reconnect the device and tap **Trust** when prompted.
+  </Accordion>
+
+  <Accordion title="Permission error">
+    **Error code:** `permission`
+
+    LocationSimulator does not have the macOS permissions it needs to operate.
+
+    **Steps to fix:**
+
+    1. Open **System Settings → Privacy & Security**.
+    2. Review each category (such as **Files and Folders** or **Full Disk Access**) and ensure LocationSimulator has the required access.
+    3. Restart LocationSimulator after granting permissions.
+  </Accordion>
+
+  <Accordion title="DeveloperDiskImage download failed">
+    The app could not automatically fetch the DeveloperDiskImage from GitHub.
+
+    **Steps to fix:**
+
+    1. Check your internet connection.
+    2. Manually download the DeveloperDiskImage files by installing [Xcode](https://apps.apple.com/us/app/xcode/id497799835?mt=12).
+    3. Copy the files to the correct support directory path shown in the **DeveloperDiskImage not found** section above.
+    4. Alternatively, use the **DeveloperDisk** tab in Preferences to add the files manually.
+  </Accordion>
+</AccordionGroup>
+
+## Still stuck?
+
+Open a [GitHub issue](https://github.com/Schlaubischlump/LocationSimulator) and include:
+
+- macOS version
+- iOS version and device model
+- The exact error message or error code
+- Steps you already tried

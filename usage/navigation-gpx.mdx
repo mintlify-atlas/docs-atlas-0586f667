@@ -1,0 +1,59 @@
+---
+title: "Route navigation and GPX file import"
+description: Navigate along a calculated route or replay a recorded path by importing a GPX file into LocationSimulator for realistic location simulation.
+---
+
+LocationSimulator can move the device along a turn-by-turn route calculated by Apple Maps, or follow a custom path recorded in a GPX file. Both methods produce smooth, continuous location updates that apps perceive as real movement.
+
+## Navigate along a calculated route
+
+Use this workflow to simulate traveling from your current spoofed location to a destination.
+
+<Steps>
+  <Step title="Set a starting location">
+    Make sure you already have a spoofed location set. If not, long-press the map and choose **Teleport** to place yourself somewhere first.
+  </Step>
+  <Step title="Long-press the destination">
+    Hold the mouse button down on the destination point on the map.
+  </Step>
+  <Step title="Choose Navigate">
+    In the dialog that appears, click **Navigate**. LocationSimulator sends a route request to Apple Maps (MapKit) using the active transport type.
+  </Step>
+  <Step title="Follow the route">
+    The route is drawn on the map. The device moves from the current spoofed location to the destination, following the calculated path. The direction HUD rotates automatically to track each turn.
+  </Step>
+  <Step title="Stop the route">
+    Press **Space** or choose **Navigation → Stop Navigation** to cancel at any time.
+  </Step>
+</Steps>
+
+<Note>
+  The transport type affects which roads and paths the route uses. **Walk** and **Cycle** use pedestrian directions; **Drive** uses automobile routing. Switch the move type before starting navigation to get the appropriate route.
+</Note>
+
+## Auto-reverse
+
+Enable **Navigation → Auto-Reverse Route** to automatically reverse the route when the destination is reached. The device will retrace the path back to the starting point, and then reverse again — repeating indefinitely until you stop navigation.
+
+## Import a GPX file
+
+GPX files let you replay a pre-recorded or hand-crafted path with precise waypoints.
+
+<Steps>
+  <Step title="Open the GPX file">
+    Choose **File → Open GPX File**, or drag and drop a `.gpx` file onto the LocationSimulator window.
+  </Step>
+  <Step title="Choose how to start the route">
+    A dialog will appear with two options:
+
+    - **Teleport** — instantly jumps the device to the first waypoint in the file and begins moving along the route.
+    - **Navigate** — calculates a route from your current spoofed location to the first waypoint, then continues with the GPX path from there.
+  </Step>
+  <Step title="Follow the path">
+    LocationSimulator moves the device through each waypoint in order. Press **Space** or choose **Navigation → Stop Navigation** to stop.
+  </Step>
+</Steps>
+
+<Note>
+  If the GPX file contains no waypoints, LocationSimulator will show an error and will not start the route.
+</Note>
